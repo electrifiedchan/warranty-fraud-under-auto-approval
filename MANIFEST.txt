@@ -1,0 +1,19 @@
+feature_dictionary.md | 6648 bytes | Feature dictionary: name, group, definition and time handling for every feature
+phase3_report.md | 19533 bytes | Phase 3 feature building report (partner IDs replaced with P-indices, claim IDs with C1-C4, city names removed)
+phase4_report.md | 11524 bytes | Phase 4 model training and validation report
+phase5_report.md | 11620 bytes | Phase 5 threshold and economics report under the 40/month review cap
+phase6_report.md | 2812 bytes | Phase 6 predictions.csv build and verification report
+phase6b_report.md | 14819 bytes | Phase 6b review fixes: recalibration, decay scenario, bootstrap CIs, redo
+phase7_report.md | 3037 bytes | Phase 7 submission-form summary and final hand-off checklist
+predictions.csv | 40202 bytes | Final submission scores, 2,252 rows, claim_id and calibrated score in sample order
+submission-form.md | 12348 bytes | Submission write-up, 9 sections: model, policy, economics, traps, recommendations
+docs/money_by_policy.png | 78013 bytes | Bar chart: June net Rs by review policy, chosen p >= 0.2 highlighted
+src/build_features.py | 9293 bytes | Phase 3 time-safe feature pipeline (data paths point to ./data/, anomalous IDs redacted)
+src/phase3_diag.py | 8717 bytes | Phase 3 diagnostics: persistence, test exposure, threshold bunching, univariate table
+src/phase3_tests.py | 2921 bytes | Phase 3 leakage unit tests: truncation, label-shuffle, grep on Group C code
+src/phase4_extra.py | 9909 bytes | Phase 4 extra checks: partner-grouped CV, CRM-only sensitivity, feature importance
+src/phase4_train.py | 11443 bytes | Phase 4 model training: M0 rule, M1 logistic regression, M2 gradient boosting, calibration
+src/phase5.py | 10058 bytes | Phase 5 policy comparison and test application under the 40/month cap
+src/phase6b_fix.py | 9524 bytes | Phase 6b recalibration fix: out-of-sample Platt on June logits, clipping, redo
+src/phase6b_fix2.py | 7818 bytes | Phase 6b decay scenario and bootstrap CI computation
+src/phase7_fixes.py | 4693 bytes | Final review fixes: decay per-month accuracy, P3 vs P4 t=0.5, form edits

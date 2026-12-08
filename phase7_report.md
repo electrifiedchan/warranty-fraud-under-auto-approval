@@ -1,0 +1,15 @@
+# Phase 7 — Submission Form
+
+Work done locally only. `submission-form.md` was written with the 9 headings in the playbook order, about 2–3 pages, every number traced to a phase report. Partner identities are anonymised (P-indices) throughout; aggregates only, no partner-level fraud table, and nothing from the 4 anomalous rows is quoted.
+
+Summary of what the form says: logistic-regression model (M1, C=0.01), chosen policy fixed threshold p ≥ 0.2 capped at 40/month; June validation 18 reviews, 13 of 22 frauds caught, net Rs 12,519, flag accuracy 0.980 vs do-nothing 0.969. Base test estimates: 98 reviews, 70.9 frauds caught, net Rs 83,700. Conservative decay case: 87 reviews, 36.7 frauds caught, net Rs 19,807, with expected accuracy below 97% in Aug (0.969) and Sep (0.963); the safer fallback under decay is P4 t=0.5 (Rs 11,661, accuracy at or above do-nothing every month). The form states plainly that fold A failed (inverted ROC 0.209), that test value depends on the May–Jun pattern continuing, that flags fall on 8 recently onboarded partners and 0 on clean new partners, and that doing nothing fails the 97% KPI at the June fraud rate (96.9%) while the chosen policy meets both goals in June validation and in the base case.
+
+Lead-review fixes applied before Phase 7 (full detail in `phase6b_report.md`): recalibration on out-of-sample June logits (Platt slope 1.072, intercept 0.111; scores clipped to [0.001, 0.95]; order preserved except 27 claims tied at 0.95); decay scenario (base net Rs 83,700 vs decay Rs 19,807); bootstrap CIs for the Phase 5 policies (all overlap; t=0.2 kept on mean only); redo of the test application and predictions with the recalibrated scores (98 flags: Jul 31, Aug 30, Sep 37; Phase 6 check OK). Final review: per-month decay do-nothing accuracy Jul 0.9773, Aug 0.9746, Sep 0.9698; P3 vs P4 t=0.5 under decay computed and the fallback (P4 t=0.5) written into submission-form.md §2; the Rs 1,900–1,999 figures verified in phase3_report.md §4.3.
+
+## Final hand-off checklist
+
+- [x] `predictions.csv`: 2,252 rows, passes the Phase 6 check — verified: check prints OK, mean score 0.0405, max 0.95, row order identical to `sample_submission.csv`.
+- [x] `submission-form.md`: complete, 9 sections — verified by reading: §§1–9 present (Summary; Why accuracy alone is the wrong target; Data and traps handled; Model; Threshold and economics; New partners; Limitations and risks; Recommendations; Data handling).
+- [x] `phase3_report.md` … `phase7_report.md` exist — verified: phase3_report.md, phase4_report.md, phase5_report.md, phase6_report.md, phase6b_report.md and phase7_report.md (this file) are all in `~/workspace/interviewgod-kestrel-task1/`.
+- [x] `BLOCKERS.md`: empty of open blockers — it states there are no open blockers and no gate failed.
+- [x] Nothing uploaded or shared externally — all work was done locally in the engagement workspace; no data, extract or report was published, uploaded to a public repository, or shared beyond the engagement team.
